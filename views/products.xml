@@ -1,0 +1,456 @@
+<odoo>
+    <data>
+        <record id="products_page" model="ir.ui.view">
+            <field name="name">mutego_website.products_page</field>
+            <field name="type">qweb</field>
+            <field name="key">mutego_website.products_page</field>
+            <field name="arch" type="xml">
+                <t t-name="mutego_website.products_page">
+                    <t t-call="website.layout">
+                        <t t-set="title">Products | Mutego Distribution</t>
+
+                        <!-- Tailwind CSS CDN -->
+                        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+                        <!-- Google Fonts: Syne + DM Sans -->
+                        <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap" rel="stylesheet"/>
+
+                        <style>
+                            :root {
+                                --ink: #0f0e0d;
+                                --cream: #f5f0e8;
+                                --rust: #c84b2f;
+                                --amber: #e8a020;
+                                --slate: #2a3240;
+                            }
+                            body { font-family: 'DM Sans', sans-serif; background-color: var(--cream); color: var(--ink); }
+                            .font-display { font-family: 'Syne', sans-serif; }
+
+                            /* Hero heading reveal */
+                            @keyframes slideUp {
+                                from { opacity: 0; transform: translateY(40px); }
+                                to   { opacity: 1; transform: translateY(0); }
+                            }
+                            @keyframes fadeIn {
+                                from { opacity: 0; }
+                                to   { opacity: 1; }
+                            }
+                            .anim-slide { animation: slideUp 0.7s cubic-bezier(.22,.68,0,1.2) both; }
+                            .anim-fade  { animation: fadeIn 0.8s ease both; }
+                            .delay-1 { animation-delay: 0.15s; }
+                            .delay-2 { animation-delay: 0.30s; }
+                            .delay-3 { animation-delay: 0.45s; }
+                            .delay-4 { animation-delay: 0.60s; }
+
+                            /* Card hover lift */
+                            .product-card {
+                                transition: transform 0.28s cubic-bezier(.22,.68,0,1.2),
+                                            box-shadow 0.28s ease;
+                            }
+                            .product-card:hover {
+                                transform: translateY(-6px) scale(1.015);
+                                box-shadow: 0 24px 48px rgba(15,14,13,0.14);
+                            }
+                            .product-card:hover .card-img { transform: scale(1.06); }
+                            .card-img { transition: transform 0.4s ease; }
+
+                            /* Tag pill */
+                            .tag {
+                                background: var(--slate);
+                                color: #fff;
+                                font-family: 'Syne', sans-serif;
+                                font-size: 0.65rem;
+                                letter-spacing: 0.12em;
+                                text-transform: uppercase;
+                                padding: 2px 10px;
+                                border-radius: 999px;
+                            }
+
+                            /* Noise texture overlay */
+                            .hero-section::before {
+                                content: '';
+                                position: absolute;
+                                inset: 0;
+                                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+                                pointer-events: none;
+                                z-index: 1;
+                            }
+
+                            /* Filter bar active state */
+                            .filter-btn.active,
+                            .filter-btn:hover {
+                                background: var(--ink);
+                                color: var(--cream);
+                            }
+                            .filter-btn {
+                                transition: background 0.2s, color 0.2s;
+                                font-family: 'Syne', sans-serif;
+                                font-size: 0.78rem;
+                                letter-spacing: 0.06em;
+                            }
+
+                            /* Decorative rule */
+                            .deco-rule {
+                                display: inline-block;
+                                width: 48px;
+                                height: 3px;
+                                background: var(--rust);
+                                border-radius: 2px;
+                                vertical-align: middle;
+                                margin-right: 12px;
+                            }
+
+                            /* Search input */
+                            .search-input:focus {
+                                outline: none;
+                                border-color: var(--rust);
+                                box-shadow: 0 0 0 3px rgba(200,75,47,0.15);
+                            }
+
+                            /* CTA button */
+                            .btn-primary {
+                                background: var(--rust);
+                                color: #fff;
+                                font-family: 'Syne', sans-serif;
+                                font-weight: 600;
+                                letter-spacing: 0.04em;
+                                transition: background 0.2s, transform 0.15s;
+                            }
+                            .btn-primary:hover {
+                                background: #a83a22;
+                                transform: translateY(-1px);
+                            }
+                            .btn-outline {
+                                border: 1.5px solid var(--ink);
+                                color: var(--ink);
+                                font-family: 'Syne', sans-serif;
+                                font-weight: 600;
+                                letter-spacing: 0.04em;
+                                transition: background 0.2s, color 0.2s, transform 0.15s;
+                            }
+                            .btn-outline:hover {
+                                background: var(--ink);
+                                color: var(--cream);
+                                transform: translateY(-1px);
+                            }
+
+                            /* Diagonal accent band */
+                            .accent-band {
+                                background: var(--slate);
+                                clip-path: polygon(0 15%, 100% 0%, 100% 85%, 0% 100%);
+                            }
+
+                            /* Stats counter */
+                            .stat-number {
+                                font-family: 'Syne', sans-serif;
+                                font-weight: 800;
+                                color: var(--rust);
+                                line-height: 1;
+                            }
+
+                            /* Breadcrumb separator */
+                            .breadcrumb-sep { color: var(--amber); font-weight: 700; margin: 0 6px; }
+
+                            /* Scrollbar styling */
+                            ::-webkit-scrollbar { width: 6px; }
+                            ::-webkit-scrollbar-track { background: var(--cream); }
+                            ::-webkit-scrollbar-thumb { background: var(--slate); border-radius: 3px; }
+                        </style>
+
+                        <!-- ═══════════════════════════════════════
+                             HERO SECTION
+                        ════════════════════════════════════════ -->
+                        <section class="hero-section relative overflow-hidden"
+                                 style="background: linear-gradient(135deg, #0f0e0d 60%, #2a3240 100%); min-height: 420px;">
+                            <!-- Decorative circle -->
+                            <div style="position:absolute; right:-80px; top:-80px; width:420px; height:420px;
+                                        border-radius:50%; background:rgba(232,160,32,0.07); z-index:0;"></div>
+                            <div style="position:absolute; left:40%; bottom:-60px; width:220px; height:220px;
+                                        border-radius:50%; background:rgba(200,75,47,0.09); z-index:0;"></div>
+
+                            <div class="relative max-w-6xl mx-auto px-6 py-24 flex flex-col md:flex-row
+                                        items-center justify-between gap-10" style="z-index:2;">
+                                <!-- Left copy -->
+                                <div class="flex-1">
+                                    <!-- Breadcrumb -->
+                                    <div class="anim-fade" style="color:#8a9ab0; font-size:0.8rem; margin-bottom:18px;">
+                                        <a href="/" style="color:#8a9ab0; text-decoration:none;">Home</a>
+                                        <span class="breadcrumb-sep">/</span>
+                                        <span style="color:#f5f0e8;">Products</span>
+                                    </div>
+
+                                    <p class="anim-slide" style="color:var(--amber); font-family:'Syne',sans-serif;
+                                               font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:14px;">
+                                        <span class="deco-rule" style="background:var(--amber);"></span>Mutego Distribution
+                                    </p>
+
+                                    <h1 class="font-display anim-slide delay-1"
+                                        style="font-size:clamp(2.4rem,6vw,4rem); font-weight:800; line-height:1.05;
+                                               color:#f5f0e8; margin-bottom:20px;">
+                                        Our Product<br/>
+                                        <span style="color:var(--rust);">Catalogue</span>
+                                    </h1>
+
+                                    <p class="anim-slide delay-2"
+                                       style="color:#b0bac8; font-size:1.05rem; line-height:1.7; max-width:440px; margin-bottom:32px;">
+                                        Explore our comprehensive range of quality-assured goods — sourced, stored,
+                                        and delivered across the region.
+                                    </p>
+
+                                    <!-- CTA buttons -->
+                                    <div class="flex flex-wrap gap-3 anim-slide delay-3">
+                                        <a href="#products" class="btn-primary inline-block px-7 py-3 rounded-full text-sm">
+                                            Browse All Products
+                                        </a>
+                                        <a href="/contactus" class="btn-outline inline-block px-7 py-3 rounded-full text-sm"
+                                           style="border-color:rgba(245,240,232,0.3); color:#f5f0e8;">
+                                            Request a Quote
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Right stats panel -->
+                                <div class="anim-fade delay-4 flex-shrink-0"
+                                     style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+                                            border-radius:20px; padding:32px 36px; backdrop-filter:blur(10px); min-width:220px;">
+                                    <div style="margin-bottom:28px;">
+                                        <div class="stat-number" style="font-size:2.8rem;">500<span style="color:var(--amber);">+</span></div>
+                                        <div style="color:#8a9ab0; font-size:0.82rem; text-transform:uppercase;
+                                                    letter-spacing:0.1em; margin-top:4px;">SKUs Available</div>
+                                    </div>
+                                    <div style="margin-bottom:28px; padding-top:24px;
+                                                border-top:1px solid rgba(255,255,255,0.07);">
+                                        <div class="stat-number" style="font-size:2.8rem;">12<span style="color:var(--amber);">+</span></div>
+                                        <div style="color:#8a9ab0; font-size:0.82rem; text-transform:uppercase;
+                                                    letter-spacing:0.1em; margin-top:4px;">Categories</div>
+                                    </div>
+                                    <div style="padding-top:24px; border-top:1px solid rgba(255,255,255,0.07);">
+                                        <div class="stat-number" style="font-size:2.8rem;">24h</div>
+                                        <div style="color:#8a9ab0; font-size:0.82rem; text-transform:uppercase;
+                                                    letter-spacing:0.1em; margin-top:4px;">Fast Dispatch</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ═══════════════════════════════════════
+                             FILTER + SEARCH BAR
+                        ════════════════════════════════════════ -->
+                        <div id="products" style="background:#fff; border-bottom:1px solid #e8e2d8;">
+                            <div class="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row
+                                        items-center justify-between gap-4">
+
+                                <!-- Category filters -->
+                                <div class="flex flex-wrap gap-2">
+                                    <button class="filter-btn active px-4 py-2 rounded-full border border-current">All</button>
+                                    <button class="filter-btn px-4 py-2 rounded-full border"
+                                            style="border-color:#ccc;">Food &amp; Bev</button>
+                                    <button class="filter-btn px-4 py-2 rounded-full border"
+                                            style="border-color:#ccc;">Electronics</button>
+                                    <button class="filter-btn px-4 py-2 rounded-full border"
+                                            style="border-color:#ccc;">FMCG</button>
+                                    <button class="filter-btn px-4 py-2 rounded-full border"
+                                            style="border-color:#ccc;">Industrial</button>
+                                </div>
+
+                                <!-- Search input -->
+                                <div style="position:relative;">
+                                    <svg style="position:absolute; left:14px; top:50%; transform:translateY(-50%);
+                                                width:16px; color:#888;" fill="none" stroke="currentColor"
+                                         stroke-width="2" viewBox="0 0 24 24">
+                                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                    </svg>
+                                    <input type="text"
+                                           class="search-input"
+                                           placeholder="Search products…"
+                                           style="border:1.5px solid #ddd; border-radius:999px; padding:9px 18px 9px 40px;
+                                                  font-family:'DM Sans',sans-serif; font-size:0.88rem; width:240px;
+                                                  background:var(--cream); transition:border-color 0.2s, box-shadow 0.2s;"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ═══════════════════════════════════════
+                             PRODUCTS GRID
+                        ════════════════════════════════════════ -->
+                        <main class="max-w-6xl mx-auto px-6 py-14">
+
+                            <!-- Section label -->
+                            <div class="flex items-center justify-between mb-10">
+                                <h2 class="font-display" style="font-size:1.6rem; font-weight:700; color:var(--ink);">
+                                    <span class="deco-rule"></span>Featured Products
+                                </h2>
+                                <span style="font-size:0.82rem; color:#888; font-family:'Syne',sans-serif;">
+                                    Showing <strong style="color:var(--ink);">24</strong> of 500+ items
+                                </span>
+                            </div>
+
+                            <!-- Dynamic product grid via t-foreach -->
+                            <t t-if="products">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                    <t t-foreach="products" t-as="product">
+                                        <article class="product-card bg-white rounded-2xl overflow-hidden"
+                                                 style="box-shadow:0 2px 12px rgba(15,14,13,0.07);">
+                                            <!-- Image wrapper -->
+                                            <div style="overflow:hidden; height:200px; background:#f0ebe0; position:relative;">
+                                                <t t-if="product.image_128">
+                                                    <img class="card-img w-full h-full object-cover"
+                                                         t-att-src="'/web/image/product.template/' + str(product.id) + '/image_128'"
+                                                         t-att-alt="product.name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <!-- Placeholder pattern -->
+                                                    <div class="w-full h-full flex items-center justify-center"
+                                                         style="background:linear-gradient(135deg,#e8e2d8,#d4cec4);">
+                                                        <svg width="48" height="48" fill="none" stroke="#b0a898"
+                                                             stroke-width="1.5" viewBox="0 0 24 24">
+                                                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                            <polyline points="21,15 16,10 5,21"/>
+                                                        </svg>
+                                                    </div>
+                                                </t>
+                                                <!-- Stock badge -->
+                                                <span style="position:absolute; top:12px; right:12px;"
+                                                      class="tag">In Stock</span>
+                                            </div>
+
+                                            <!-- Card body -->
+                                            <div style="padding:18px 20px 20px;">
+                                                <!-- Category -->
+                                                <p style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em;
+                                                           color:var(--rust); font-family:'Syne',sans-serif; margin-bottom:6px;">
+                                                    <t t-esc="product.categ_id.name or 'General'"/>
+                                                </p>
+                                                <!-- Name -->
+                                                <h3 class="font-display" style="font-size:1rem; font-weight:700;
+                                                            color:var(--ink); margin-bottom:6px; line-height:1.3;">
+                                                    <t t-esc="product.name"/>
+                                                </h3>
+                                                <!-- Description snippet -->
+                                                <p style="font-size:0.82rem; color:#6b6560; line-height:1.55;
+                                                           margin-bottom:14px; min-height:48px;"
+                                                   t-if="product.description_sale">
+                                                    <t t-esc="(product.description_sale or '')[:80]"/>…
+                                                </p>
+                                                <!-- Price + CTA -->
+                                                <div class="flex items-center justify-between">
+                                                    <span class="font-display"
+                                                          style="font-size:1.15rem; font-weight:800; color:var(--ink);">
+                                                        <t t-if="product.list_price">
+                                                            UGX <t t-esc="'{:,.0f}'.format(product.list_price)"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span style="font-size:0.78rem; font-weight:400; color:#888;">POA</span>
+                                                        </t>
+                                                    </span>
+                                                    <a t-att-href="'/shop/product/' + str(product.id)"
+                                                       class="btn-primary inline-block px-4 py-2 rounded-full text-xs">
+                                                        View →
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </t>
+                                </div>
+                            </t>
+
+                            <!-- Fallback / demo grid when no t-foreach data -->
+                            <t t-else="">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                                    <!-- Demo cards (replace with real t-foreach in production) -->
+                                    <t t-foreach="[1,2,3,4,5,6,7,8]" t-as="i">
+                                        <article class="product-card bg-white rounded-2xl overflow-hidden"
+                                                 style="box-shadow:0 2px 12px rgba(15,14,13,0.07);">
+                                            <div style="overflow:hidden; height:200px; position:relative;">
+                                                <div class="card-img w-full h-full flex items-center justify-center"
+                                                     style="background:linear-gradient(135deg,#e8e2d8,#d4cec4);">
+                                                    <svg width="52" height="52" fill="none" stroke="#b0a898"
+                                                         stroke-width="1.4" viewBox="0 0 24 24">
+                                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                                        <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+                                                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                                    </svg>
+                                                </div>
+                                                <span style="position:absolute; top:12px; right:12px;" class="tag">In Stock</span>
+                                            </div>
+                                            <div style="padding:18px 20px 20px;">
+                                                <p style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em;
+                                                           color:var(--rust); font-family:'Syne',sans-serif; margin-bottom:6px;">
+                                                    Category
+                                                </p>
+                                                <h3 class="font-display" style="font-size:1rem; font-weight:700;
+                                                            color:var(--ink); margin-bottom:6px;">Sample Product</h3>
+                                                <p style="font-size:0.82rem; color:#6b6560; line-height:1.55; margin-bottom:14px; min-height:48px;">
+                                                    High-quality product sourced and distributed with care across the region.
+                                                </p>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="font-display"
+                                                          style="font-size:1.15rem; font-weight:800; color:var(--ink);">
+                                                        UGX 45,000
+                                                    </span>
+                                                    <a href="#" class="btn-primary inline-block px-4 py-2 rounded-full text-xs">
+                                                        View →
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </t>
+                                </div>
+                            </t>
+
+                            <!-- Pagination -->
+                            <div class="flex items-center justify-center gap-2 mt-14">
+                                <button style="width:38px;height:38px;border-radius:50%;border:1.5px solid #ddd;
+                                               font-family:'Syne',sans-serif; font-size:0.85rem; cursor:pointer;
+                                               transition:all 0.2s;" onmouseover="this.style.background='var(--ink)';this.style.color='#fff';"
+                                        onmouseout="this.style.background='';this.style.color='';">‹</button>
+                                <button style="width:38px;height:38px;border-radius:50%;background:var(--rust);color:#fff;
+                                               border:none; font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700;">1</button>
+                                <button style="width:38px;height:38px;border-radius:50%;border:1.5px solid #ddd;
+                                               font-family:'Syne',sans-serif; font-size:0.85rem; cursor:pointer;
+                                               transition:all 0.2s;" onmouseover="this.style.background='var(--ink)';this.style.color='#fff';"
+                                        onmouseout="this.style.background='';this.style.color='';">2</button>
+                                <button style="width:38px;height:38px;border-radius:50%;border:1.5px solid #ddd;
+                                               font-family:'Syne',sans-serif; font-size:0.85rem; cursor:pointer;
+                                               transition:all 0.2s;" onmouseover="this.style.background='var(--ink)';this.style.color='#fff';"
+                                        onmouseout="this.style.background='';this.style.color='';">3</button>
+                                <span style="font-family:'Syne',sans-serif; color:#aaa;">…</span>
+                                <button style="width:38px;height:38px;border-radius:50%;border:1.5px solid #ddd;
+                                               font-family:'Syne',sans-serif; font-size:0.85rem; cursor:pointer;
+                                               transition:all 0.2s;" onmouseover="this.style.background='var(--ink)';this.style.color='#fff';"
+                                        onmouseout="this.style.background='';this.style.color='';">›</button>
+                            </div>
+                        </main>
+
+                        <!-- ═══════════════════════════════════════
+                             DIAGONAL CTA BAND
+                        ════════════════════════════════════════ -->
+                        <section style="background:var(--slate); padding:80px 0; margin-top:40px;">
+                            <div class="max-w-4xl mx-auto px-6 text-center">
+                                <p style="font-family:'Syne',sans-serif; font-size:0.75rem; letter-spacing:0.18em;
+                                           text-transform:uppercase; color:var(--amber); margin-bottom:16px;">
+                                    Can't find what you need?
+                                </p>
+                                <h2 class="font-display" style="font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800;
+                                            color:#f5f0e8; margin-bottom:18px; line-height:1.15;">
+                                    We Source On Demand
+                                </h2>
+                                <p style="color:#8a9ab0; font-size:1rem; line-height:1.7; max-width:500px;
+                                           margin:0 auto 32px;">
+                                    Our procurement team can source specific products for your business.
+                                    Get in touch and we'll handle the rest.
+                                </p>
+                                <a href="/contactus" class="btn-primary inline-block px-10 py-4 rounded-full"
+                                   style="font-size:0.95rem;">
+                                    Contact Our Team →
+                                </a>
+                            </div>
+                        </section>
+
+                    </t>
+                </t>
+            </field>
+        </record>
+    </data>
+</odoo>

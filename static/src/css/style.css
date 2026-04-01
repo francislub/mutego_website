@@ -1,0 +1,27 @@
+# static/src/css/style.css
+.mutego-header {
+    background: #004080;
+    padding: 15px;
+    text-align: center;
+}
+
+.mutego-header a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.mutego-footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.container {
+    padding: 40px;
+    text-align: center;
+}
+
+

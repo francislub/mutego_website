@@ -1,0 +1,982 @@
+<odoo>
+    <data>
+        <record id="home_page" model="ir.ui.view">
+            <field name="name">mutego_website.home_page</field>
+            <field name="type">qweb</field>
+            <field name="key">mutego_website.home_page</field>
+            <field name="arch" type="xml">
+                <t t-name="mutego_website.home_page">
+                    <t t-call="website.layout">
+                        <t t-set="title">Home | Mutego Distribution</t>
+
+                        <style>
+                            /* ── HERO ── */
+                            .mh-hero {
+                                background: linear-gradient(135deg, #0D2235 0%, #1B4F72 60%, #2E86AB 100%);
+                                min-height: 88vh;
+                                display: flex;
+                                align-items: center;
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .mh-hero::before {
+                                content: '';
+                                position: absolute;
+                                inset: 0;
+                                background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+                            }
+                            .mh-hero::after {
+                                content: '';
+                                position: absolute;
+                                bottom: -2px;
+                                left: 0; right: 0;
+                                height: 80px;
+                                background: white;
+                                clip-path: ellipse(55% 100% at 50% 100%);
+                            }
+                            .mh-hero-inner {
+                                max-width: 1200px;
+                                margin: 0 auto;
+                                padding: 80px 24px 120px;
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 60px;
+                                align-items: center;
+                                position: relative;
+                                z-index: 1;
+                            }
+                            .mh-hero-badge {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 8px;
+                                background: rgba(230,126,34,0.20);
+                                border: 1px solid rgba(230,126,34,0.40);
+                                color: #F39C12;
+                                font-size: 12px;
+                                font-weight: 600;
+                                letter-spacing: 1px;
+                                text-transform: uppercase;
+                                padding: 6px 14px;
+                                border-radius: 20px;
+                                margin-bottom: 24px;
+                            }
+                            .mh-hero-badge i { font-size: 11px; }
+                            .mh-hero h1 {
+                                font-size: clamp(2rem, 4vw, 3.2rem);
+                                font-weight: 700;
+                                color: #ffffff;
+                                line-height: 1.2;
+                                margin-bottom: 20px;
+                            }
+                            .mh-hero h1 span { color: #E67E22; }
+                            .mh-hero-desc {
+                                font-size: 16px;
+                                color: rgba(255,255,255,0.72);
+                                line-height: 1.8;
+                                margin-bottom: 36px;
+                                max-width: 480px;
+                            }
+                            .mh-hero-btns {
+                                display: flex;
+                                gap: 14px;
+                                flex-wrap: wrap;
+                            }
+                            .mh-btn-primary {
+                                padding: 14px 32px;
+                                background: #E67E22;
+                                color: white;
+                                border-radius: 6px;
+                                font-size: 15px;
+                                font-weight: 600;
+                                text-decoration: none !important;
+                                transition: all 0.25s;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 8px;
+                            }
+                            .mh-btn-primary:hover {
+                                background: #CF6D17;
+                                color: white !important;
+                                transform: translateY(-2px);
+                                box-shadow: 0 8px 24px rgba(230,126,34,0.35);
+                            }
+                            .mh-btn-outline {
+                                padding: 14px 32px;
+                                background: transparent;
+                                color: white;
+                                border: 2px solid rgba(255,255,255,0.40);
+                                border-radius: 6px;
+                                font-size: 15px;
+                                font-weight: 600;
+                                text-decoration: none !important;
+                                transition: all 0.25s;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 8px;
+                            }
+                            .mh-btn-outline:hover {
+                                border-color: white;
+                                background: rgba(255,255,255,0.10);
+                                color: white !important;
+                            }
+
+                            /* Hero stats */
+                            .mh-hero-stats {
+                                display: grid;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 1px;
+                                background: rgba(255,255,255,0.12);
+                                border-radius: 12px;
+                                overflow: hidden;
+                                margin-top: 40px;
+                            }
+                            .mh-stat {
+                                background: rgba(255,255,255,0.06);
+                                padding: 20px 16px;
+                                text-align: center;
+                            }
+                            .mh-stat-num {
+                                font-size: 28px;
+                                font-weight: 700;
+                                color: #E67E22;
+                                line-height: 1;
+                            }
+                            .mh-stat-label {
+                                font-size: 12px;
+                                color: rgba(255,255,255,0.55);
+                                margin-top: 4px;
+                            }
+
+                            /* Hero visual */
+                            .mh-hero-visual {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 16px;
+                            }
+                            .mh-card-float {
+                                background: rgba(255,255,255,0.08);
+                                border: 1px solid rgba(255,255,255,0.15);
+                                border-radius: 12px;
+                                padding: 20px 24px;
+                                backdrop-filter: blur(10px);
+                                display: flex;
+                                align-items: center;
+                                gap: 16px;
+                                color: white;
+                            }
+                            .mh-card-float-icon {
+                                width: 48px;
+                                height: 48px;
+                                background: rgba(230,126,34,0.25);
+                                border-radius: 10px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: 20px;
+                                color: #E67E22;
+                                flex-shrink: 0;
+                            }
+                            .mh-card-float-title {
+                                font-size: 15px;
+                                font-weight: 600;
+                                color: white;
+                            }
+                            .mh-card-float-sub {
+                                font-size: 12px;
+                                color: rgba(255,255,255,0.55);
+                                margin-top: 2px;
+                            }
+
+                            /* ── TRUST STRIP ── */
+                            .mh-trust {
+                                background: white;
+                                padding: 28px 0;
+                                border-bottom: 1px solid #eef2f7;
+                            }
+                            .mh-trust-inner {
+                                max-width: 1200px;
+                                margin: 0 auto;
+                                padding: 0 24px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-around;
+                                gap: 24px;
+                                flex-wrap: wrap;
+                            }
+                            .mh-trust-item {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                color: #5F6D7E;
+                                font-size: 14px;
+                                font-weight: 500;
+                            }
+                            .mh-trust-item i {
+                                color: #E67E22;
+                                font-size: 18px;
+                            }
+
+                            /* ── SECTION COMMONS ── */
+                            .mh-section {
+                                padding: 80px 0;
+                            }
+                            .mh-section-alt { background: #F8FAFD; }
+                            .mh-inner {
+                                max-width: 1200px;
+                                margin: 0 auto;
+                                padding: 0 24px;
+                            }
+                            .mh-section-tag {
+                                font-size: 12px;
+                                font-weight: 700;
+                                letter-spacing: 1.5px;
+                                text-transform: uppercase;
+                                color: #E67E22;
+                                margin-bottom: 10px;
+                            }
+                            .mh-section-title {
+                                font-size: clamp(1.6rem, 3vw, 2.2rem);
+                                font-weight: 700;
+                                color: #0D2235;
+                                line-height: 1.25;
+                                margin-bottom: 14px;
+                            }
+                            .mh-section-sub {
+                                font-size: 15px;
+                                color: #7F8C9A;
+                                line-height: 1.7;
+                                max-width: 580px;
+                            }
+                            .mh-section-header {
+                                margin-bottom: 48px;
+                            }
+                            .mh-section-header.center {
+                                text-align: center;
+                            }
+                            .mh-section-header.center .mh-section-sub {
+                                margin: 0 auto;
+                            }
+
+                            /* ── SERVICES ── */
+                            .mh-services-grid {
+                                display: grid;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 24px;
+                            }
+                            .mh-service-card {
+                                background: white;
+                                border: 1px solid #E8EDF5;
+                                border-radius: 12px;
+                                padding: 32px 28px;
+                                transition: all 0.28s;
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .mh-service-card::before {
+                                content: '';
+                                position: absolute;
+                                bottom: 0; left: 0; right: 0;
+                                height: 3px;
+                                background: #E67E22;
+                                transform: scaleX(0);
+                                transition: transform 0.28s;
+                            }
+                            .mh-service-card:hover {
+                                transform: translateY(-6px);
+                                box-shadow: 0 16px 40px rgba(27,79,114,0.12);
+                                border-color: #D5E3F0;
+                            }
+                            .mh-service-card:hover::before { transform: scaleX(1); }
+                            .mh-service-icon {
+                                width: 56px;
+                                height: 56px;
+                                background: #EBF3FA;
+                                border-radius: 12px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: 24px;
+                                color: #1B4F72;
+                                margin-bottom: 20px;
+                                transition: all 0.28s;
+                            }
+                            .mh-service-card:hover .mh-service-icon {
+                                background: #E67E22;
+                                color: white;
+                            }
+                            .mh-service-title {
+                                font-size: 17px;
+                                font-weight: 600;
+                                color: #0D2235;
+                                margin-bottom: 10px;
+                            }
+                            .mh-service-desc {
+                                font-size: 14px;
+                                color: #7F8C9A;
+                                line-height: 1.7;
+                                margin-bottom: 20px;
+                            }
+                            .mh-service-link {
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #1B4F72;
+                                text-decoration: none !important;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 6px;
+                                transition: gap 0.2s;
+                            }
+                            .mh-service-link:hover { gap: 10px; color: #E67E22 !important; }
+
+                            /* ── WHY US ── */
+                            .mh-whyus {
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 64px;
+                                align-items: center;
+                            }
+                            .mh-whyus-features {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 24px;
+                            }
+                            .mh-feature {
+                                display: flex;
+                                gap: 18px;
+                                align-items: flex-start;
+                            }
+                            .mh-feature-icon {
+                                width: 44px;
+                                height: 44px;
+                                background: #EBF3FA;
+                                border-radius: 10px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: 18px;
+                                color: #1B4F72;
+                                flex-shrink: 0;
+                                transition: all 0.25s;
+                            }
+                            .mh-feature:hover .mh-feature-icon {
+                                background: #E67E22;
+                                color: white;
+                            }
+                            .mh-feature-title {
+                                font-size: 15px;
+                                font-weight: 600;
+                                color: #0D2235;
+                                margin-bottom: 4px;
+                            }
+                            .mh-feature-desc {
+                                font-size: 13.5px;
+                                color: #7F8C9A;
+                                line-height: 1.65;
+                            }
+                            .mh-whyus-visual {
+                                background: linear-gradient(145deg, #0D2235, #1B4F72);
+                                border-radius: 16px;
+                                padding: 40px;
+                                color: white;
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .mh-whyus-visual::before {
+                                content: '';
+                                position: absolute;
+                                top: -40px; right: -40px;
+                                width: 200px; height: 200px;
+                                background: rgba(230,126,34,0.15);
+                                border-radius: 50%;
+                            }
+                            .mh-big-stat {
+                                margin-bottom: 28px;
+                                position: relative;
+                            }
+                            .mh-big-stat-num {
+                                font-size: 56px;
+                                font-weight: 700;
+                                color: #E67E22;
+                                line-height: 1;
+                            }
+                            .mh-big-stat-label {
+                                font-size: 14px;
+                                color: rgba(255,255,255,0.65);
+                                margin-top: 4px;
+                            }
+                            .mh-divider {
+                                height: 1px;
+                                background: rgba(255,255,255,0.12);
+                                margin: 24px 0;
+                            }
+                            .mh-mini-stats {
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 20px;
+                            }
+                            .mh-mini-stat-num {
+                                font-size: 28px;
+                                font-weight: 700;
+                                color: white;
+                            }
+                            .mh-mini-stat-label {
+                                font-size: 12px;
+                                color: rgba(255,255,255,0.50);
+                                margin-top: 2px;
+                            }
+
+                            /* ── PROCESS ── */
+                            .mh-process-grid {
+                                display: grid;
+                                grid-template-columns: repeat(4, 1fr);
+                                gap: 0;
+                                position: relative;
+                            }
+                            .mh-process-grid::before {
+                                content: '';
+                                position: absolute;
+                                top: 28px;
+                                left: 12.5%; right: 12.5%;
+                                height: 2px;
+                                background: repeating-linear-gradient(
+                                    90deg, #E67E22 0, #E67E22 8px, transparent 8px, transparent 16px
+                                );
+                            }
+                            .mh-process-step {
+                                text-align: center;
+                                padding: 0 16px;
+                                position: relative;
+                            }
+                            .mh-process-num {
+                                width: 56px;
+                                height: 56px;
+                                background: #1B4F72;
+                                color: white;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: 20px;
+                                font-weight: 700;
+                                margin: 0 auto 20px;
+                                border: 4px solid white;
+                                box-shadow: 0 0 0 2px #1B4F72;
+                                position: relative;
+                                z-index: 1;
+                            }
+                            .mh-process-title {
+                                font-size: 15px;
+                                font-weight: 600;
+                                color: #0D2235;
+                                margin-bottom: 8px;
+                            }
+                            .mh-process-desc {
+                                font-size: 13px;
+                                color: #7F8C9A;
+                                line-height: 1.6;
+                            }
+
+                            /* ── TESTIMONIALS ── */
+                            .mh-testimonials-grid {
+                                display: grid;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 24px;
+                            }
+                            .mh-testimonial {
+                                background: white;
+                                border: 1px solid #E8EDF5;
+                                border-radius: 12px;
+                                padding: 28px;
+                                position: relative;
+                            }
+                            .mh-testimonial::before {
+                                content: '\201C';
+                                position: absolute;
+                                top: 16px; right: 20px;
+                                font-size: 64px;
+                                color: #EBF3FA;
+                                font-family: Georgia, serif;
+                                line-height: 1;
+                            }
+                            .mh-stars {
+                                color: #F39C12;
+                                font-size: 13px;
+                                margin-bottom: 14px;
+                                letter-spacing: 2px;
+                            }
+                            .mh-testimonial-text {
+                                font-size: 14px;
+                                color: #5F6D7E;
+                                line-height: 1.75;
+                                margin-bottom: 20px;
+                                font-style: italic;
+                            }
+                            .mh-testimonial-author {
+                                display: flex;
+                                align-items: center;
+                                gap: 12px;
+                            }
+                            .mh-avatar {
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50%;
+                                background: #1B4F72;
+                                color: white;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-size: 15px;
+                                font-weight: 700;
+                                flex-shrink: 0;
+                            }
+                            .mh-author-name {
+                                font-size: 14px;
+                                font-weight: 600;
+                                color: #0D2235;
+                            }
+                            .mh-author-role {
+                                font-size: 12px;
+                                color: #9BAAB8;
+                                margin-top: 1px;
+                            }
+
+                            /* ── CTA BANNER ── */
+                            .mh-cta-banner {
+                                background: linear-gradient(135deg, #E67E22, #CF6D17);
+                                padding: 64px 0;
+                                text-align: center;
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .mh-cta-banner::before {
+                                content: '';
+                                position: absolute;
+                                inset: 0;
+                                background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+                            }
+                            .mh-cta-banner h2 {
+                                font-size: clamp(1.6rem, 3vw, 2.2rem);
+                                font-weight: 700;
+                                color: white;
+                                margin-bottom: 14px;
+                                position: relative;
+                            }
+                            .mh-cta-banner p {
+                                font-size: 16px;
+                                color: rgba(255,255,255,0.85);
+                                margin-bottom: 32px;
+                                position: relative;
+                            }
+                            .mh-cta-btns {
+                                display: flex;
+                                gap: 16px;
+                                justify-content: center;
+                                flex-wrap: wrap;
+                                position: relative;
+                            }
+                            .mh-btn-white {
+                                padding: 14px 32px;
+                                background: white;
+                                color: #E67E22;
+                                border-radius: 6px;
+                                font-size: 15px;
+                                font-weight: 700;
+                                text-decoration: none !important;
+                                transition: all 0.25s;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 8px;
+                            }
+                            .mh-btn-white:hover {
+                                transform: translateY(-2px);
+                                box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+                                color: #CF6D17 !important;
+                            }
+                            .mh-btn-ghost {
+                                padding: 14px 32px;
+                                background: transparent;
+                                color: white;
+                                border: 2px solid rgba(255,255,255,0.60);
+                                border-radius: 6px;
+                                font-size: 15px;
+                                font-weight: 600;
+                                text-decoration: none !important;
+                                transition: all 0.25s;
+                            }
+                            .mh-btn-ghost:hover {
+                                background: rgba(255,255,255,0.15);
+                                color: white !important;
+                                border-color: white;
+                            }
+
+                            /* ── RESPONSIVE ── */
+                            @media (max-width: 900px) {
+                                .mh-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+                                .mh-hero-visual { display: none; }
+                                .mh-services-grid { grid-template-columns: 1fr 1fr; }
+                                .mh-whyus { grid-template-columns: 1fr; }
+                                .mh-process-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+                                .mh-process-grid::before { display: none; }
+                                .mh-testimonials-grid { grid-template-columns: 1fr; }
+                            }
+                            @media (max-width: 560px) {
+                                .mh-services-grid { grid-template-columns: 1fr; }
+                                .mh-hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+                                .mh-process-grid { grid-template-columns: 1fr; }
+                            }
+                        </style>
+
+                        <!-- ══ HERO ══ -->
+                        <section class="mh-hero">
+                            <div class="mh-hero-inner">
+                                <div class="mh-hero-content">
+                                    <div class="mh-hero-badge">
+                                        <i class="fa fa-check-circle"/>
+                                        Trusted Across East Africa
+                                    </div>
+                                    <h1>
+                                        Uganda's Premier<br/>
+                                        <span>Distribution</span> Partner
+                                    </h1>
+                                    <p class="mh-hero-desc">
+                                        From supply chain management to last-mile delivery,
+                                        Mutego Distribution connects businesses to markets
+                                        across Uganda and East Africa reliably and efficiently.
+                                    </p>
+                                    <div class="mh-hero-btns">
+                                        <a href="/services" class="mh-btn-primary">
+                                            <i class="fa fa-rocket"/> Our Services
+                                        </a>
+                                        <a href="/contact" class="mh-btn-outline">
+                                            <i class="fa fa-phone"/> Get a Quote
+                                        </a>
+                                    </div>
+                                    <div class="mh-hero-stats">
+                                        <div class="mh-stat">
+                                            <div class="mh-stat-num">500+</div>
+                                            <div class="mh-stat-label">Clients Served</div>
+                                        </div>
+                                        <div class="mh-stat">
+                                            <div class="mh-stat-num">12+</div>
+                                            <div class="mh-stat-label">Years Experience</div>
+                                        </div>
+                                        <div class="mh-stat">
+                                            <div class="mh-stat-num">50+</div>
+                                            <div class="mh-stat-label">Districts Covered</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mh-hero-visual">
+                                    <div class="mh-card-float">
+                                        <div class="mh-card-float-icon">
+                                            <i class="fa fa-truck"/>
+                                        </div>
+                                        <div>
+                                            <div class="mh-card-float-title">Real-Time Tracking</div>
+                                            <div class="mh-card-float-sub">Monitor every shipment live</div>
+                                        </div>
+                                    </div>
+                                    <div class="mh-card-float">
+                                        <div class="mh-card-float-icon">
+                                            <i class="fa fa-warehouse"/>
+                                        </div>
+                                        <div>
+                                            <div class="mh-card-float-title">Secure Warehousing</div>
+                                            <div class="mh-card-float-sub">5,000 sqm storage capacity</div>
+                                        </div>
+                                    </div>
+                                    <div class="mh-card-float">
+                                        <div class="mh-card-float-icon">
+                                            <i class="fa fa-handshake-o"/>
+                                        </div>
+                                        <div>
+                                            <div class="mh-card-float-title">Dedicated Account Manager</div>
+                                            <div class="mh-card-float-sub">One point of contact, always</div>
+                                        </div>
+                                    </div>
+                                    <div class="mh-card-float">
+                                        <div class="mh-card-float-icon">
+                                            <i class="fa fa-shield"/>
+                                        </div>
+                                        <div>
+                                            <div class="mh-card-float-title">Fully Insured Cargo</div>
+                                            <div class="mh-card-float-sub">Your goods, fully protected</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ══ TRUST STRIP ══ -->
+                        <div class="mh-trust">
+                            <div class="mh-trust-inner">
+                                <div class="mh-trust-item">
+                                    <i class="fa fa-certificate"/> ISO Certified
+                                </div>
+                                <div class="mh-trust-item">
+                                    <i class="fa fa-shield"/> Fully Insured
+                                </div>
+                                <div class="mh-trust-item">
+                                    <i class="fa fa-clock-o"/> 24/7 Support
+                                </div>
+                                <div class="mh-trust-item">
+                                    <i class="fa fa-map-marker"/> Nationwide Coverage
+                                </div>
+                                <div class="mh-trust-item">
+                                    <i class="fa fa-globe"/> East Africa Network
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ══ SERVICES ══ -->
+                        <section class="mh-section mh-section-alt">
+                            <div class="mh-inner">
+                                <div class="mh-section-header center">
+                                    <div class="mh-section-tag">What We Do</div>
+                                    <h2 class="mh-section-title">End-to-End Distribution Solutions</h2>
+                                    <p class="mh-section-sub">
+                                        From your warehouse shelf to your customer's door — we handle every step of the journey with precision and care.
+                                    </p>
+                                </div>
+                                <div class="mh-services-grid">
+                                    <div class="mh-service-card">
+                                        <div class="mh-service-icon"><i class="fa fa-truck"/></div>
+                                        <div class="mh-service-title">Logistics &amp; Transport</div>
+                                        <p class="mh-service-desc">
+                                            Reliable road freight across Uganda and into neighbouring East African countries with GPS-tracked vehicles.
+                                        </p>
+                                        <a href="/services" class="mh-service-link">
+                                            Learn More <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                    <div class="mh-service-card">
+                                        <div class="mh-service-icon"><i class="fa fa-cubes"/></div>
+                                        <div class="mh-service-title">Supply Chain Management</div>
+                                        <p class="mh-service-desc">
+                                            Optimise your entire supply chain — from procurement to delivery — with our experienced operations team.
+                                        </p>
+                                        <a href="/services" class="mh-service-link">
+                                            Learn More <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                    <div class="mh-service-card">
+                                        <div class="mh-service-icon"><i class="fa fa-building"/></div>
+                                        <div class="mh-service-title">Warehousing</div>
+                                        <p class="mh-service-desc">
+                                            Secure, climate-controlled storage with inventory management systems and 24/7 CCTV surveillance.
+                                        </p>
+                                        <a href="/services" class="mh-service-link">
+                                            Learn More <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                    <div class="mh-service-card">
+                                        <div class="mh-service-icon"><i class="fa fa-shopping-basket"/></div>
+                                        <div class="mh-service-title">Bulk Distribution</div>
+                                        <p class="mh-service-desc">
+                                            Handling high-volume orders for FMCG, agriculture, and industrial goods with speed and accuracy.
+                                        </p>
+                                        <a href="/services" class="mh-service-link">
+                                            Learn More <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                    <div class="mh-service-card">
+                                        <div class="mh-service-icon"><i class="fa fa-map-signs"/></div>
+                                        <div class="mh-service-title">Last-Mile Delivery</div>
+                                        <p class="mh-service-desc">
+                                            Direct delivery to retailers, households, and hard-to-reach locations across all 50+ districts we serve.
+                                        </p>
+                                        <a href="/services" class="mh-service-link">
+                                            Learn More <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                    <div class="mh-service-card">
+                                        <div class="mh-service-icon"><i class="fa fa-bar-chart"/></div>
+                                        <div class="mh-service-title">Distribution Analytics</div>
+                                        <p class="mh-service-desc">
+                                            Real-time dashboards and reporting so you always know the status, performance, and costs of your distribution.
+                                        </p>
+                                        <a href="/services" class="mh-service-link">
+                                            Learn More <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ══ WHY US ══ -->
+                        <section class="mh-section">
+                            <div class="mh-inner">
+                                <div class="mh-whyus">
+                                    <div>
+                                        <div class="mh-section-tag">Why Choose Us</div>
+                                        <h2 class="mh-section-title">Built for Uganda's Business Landscape</h2>
+                                        <p class="mh-section-sub" style="margin-bottom:36px">
+                                            We understand the local terrain, regulations, and market dynamics better than anyone. That's what sets us apart.
+                                        </p>
+                                        <div class="mh-whyus-features">
+                                            <div class="mh-feature">
+                                                <div class="mh-feature-icon"><i class="fa fa-clock-o"/></div>
+                                                <div>
+                                                    <div class="mh-feature-title">On-Time Delivery Guarantee</div>
+                                                    <div class="mh-feature-desc">98.3% on-time delivery rate tracked across all routes and clients over the past 12 months.</div>
+                                                </div>
+                                            </div>
+                                            <div class="mh-feature">
+                                                <div class="mh-feature-icon"><i class="fa fa-users"/></div>
+                                                <div>
+                                                    <div class="mh-feature-title">Dedicated Account Teams</div>
+                                                    <div class="mh-feature-desc">Every client gets a named account manager available by phone, email, and WhatsApp.</div>
+                                                </div>
+                                            </div>
+                                            <div class="mh-feature">
+                                                <div class="mh-feature-icon"><i class="fa fa-lock"/></div>
+                                                <div>
+                                                    <div class="mh-feature-title">Fully Insured Operations</div>
+                                                    <div class="mh-feature-desc">All cargo is fully insured in transit and in storage. Your goods are always protected.</div>
+                                                </div>
+                                            </div>
+                                            <div class="mh-feature">
+                                                <div class="mh-feature-icon"><i class="fa fa-leaf"/></div>
+                                                <div>
+                                                    <div class="mh-feature-title">Eco-Conscious Logistics</div>
+                                                    <div class="mh-feature-desc">Route optimisation and a modern fleet reduce our carbon footprint on every delivery.</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mh-whyus-visual">
+                                        <div class="mh-big-stat">
+                                            <div class="mh-big-stat-num">98.3%</div>
+                                            <div class="mh-big-stat-label">On-Time Delivery Rate</div>
+                                        </div>
+                                        <div class="mh-divider"/>
+                                        <div class="mh-mini-stats">
+                                            <div>
+                                                <div class="mh-mini-stat-num">500+</div>
+                                                <div class="mh-mini-stat-label">Active Clients</div>
+                                            </div>
+                                            <div>
+                                                <div class="mh-mini-stat-num">12yr</div>
+                                                <div class="mh-mini-stat-label">In Business</div>
+                                            </div>
+                                            <div>
+                                                <div class="mh-mini-stat-num">50+</div>
+                                                <div class="mh-mini-stat-label">Districts</div>
+                                            </div>
+                                            <div>
+                                                <div class="mh-mini-stat-num">200+</div>
+                                                <div class="mh-mini-stat-label">Fleet Vehicles</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ══ HOW IT WORKS ══ -->
+                        <section class="mh-section mh-section-alt">
+                            <div class="mh-inner">
+                                <div class="mh-section-header center">
+                                    <div class="mh-section-tag">How It Works</div>
+                                    <h2 class="mh-section-title">Simple. Fast. Reliable.</h2>
+                                    <p class="mh-section-sub">Getting started with Mutego Distribution takes less than 24 hours.</p>
+                                </div>
+                                <div class="mh-process-grid">
+                                    <div class="mh-process-step">
+                                        <div class="mh-process-num">1</div>
+                                        <div class="mh-process-title">Request a Quote</div>
+                                        <p class="mh-process-desc">Fill in our contact form or call us. We respond within 2 hours with a tailored proposal.</p>
+                                    </div>
+                                    <div class="mh-process-step">
+                                        <div class="mh-process-num">2</div>
+                                        <div class="mh-process-title">We Plan Your Route</div>
+                                        <p class="mh-process-desc">Our logistics team designs the most efficient route and assigns a dedicated driver team.</p>
+                                    </div>
+                                    <div class="mh-process-step">
+                                        <div class="mh-process-num">3</div>
+                                        <div class="mh-process-title">Goods are Collected</div>
+                                        <p class="mh-process-desc">We pick up from your location on time, every time — with full cargo documentation.</p>
+                                    </div>
+                                    <div class="mh-process-step">
+                                        <div class="mh-process-num">4</div>
+                                        <div class="mh-process-title">Delivered &amp; Confirmed</div>
+                                        <p class="mh-process-desc">Your goods arrive safely. You receive a digital proof of delivery and invoice instantly.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ══ TESTIMONIALS ══ -->
+                        <section class="mh-section">
+                            <div class="mh-inner">
+                                <div class="mh-section-header center">
+                                    <div class="mh-section-tag">Client Stories</div>
+                                    <h2 class="mh-section-title">Trusted by Businesses Across Uganda</h2>
+                                </div>
+                                <div class="mh-testimonials-grid">
+                                    <div class="mh-testimonial">
+                                        <div class="mh-stars">★★★★★</div>
+                                        <p class="mh-testimonial-text">
+                                            Mutego transformed our distribution. We went from 3-day delays to same-day delivery in Kampala. Absolutely game-changing for our business.
+                                        </p>
+                                        <div class="mh-testimonial-author">
+                                            <div class="mh-avatar">AK</div>
+                                            <div>
+                                                <div class="mh-author-name">Amara Kiggundu</div>
+                                                <div class="mh-author-role">CEO, Kampala Foods Ltd</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mh-testimonial">
+                                        <div class="mh-stars">★★★★★</div>
+                                        <p class="mh-testimonial-text">
+                                            Their warehousing service saved us significant overhead costs. The team is professional, the facility is spotless, and tracking is seamless.
+                                        </p>
+                                        <div class="mh-testimonial-author">
+                                            <div class="mh-avatar" style="background:#E67E22">JO</div>
+                                            <div>
+                                                <div class="mh-author-name">James Opolot</div>
+                                                <div class="mh-author-role">Operations Manager, AgriExport UG</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mh-testimonial">
+                                        <div class="mh-stars">★★★★★</div>
+                                        <p class="mh-testimonial-text">
+                                            We've worked with three logistics companies before Mutego. None came close. Their reporting alone is worth switching for.
+                                        </p>
+                                        <div class="mh-testimonial-author">
+                                            <div class="mh-avatar" style="background:#2E86AB">RN</div>
+                                            <div>
+                                                <div class="mh-author-name">Rebecca Namutebi</div>
+                                                <div class="mh-author-role">Director, Nile Retail Group</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ══ CTA BANNER ══ -->
+                        <section class="mh-cta-banner">
+                            <div class="mh-inner">
+                                <h2>Ready to Scale Your Distribution?</h2>
+                                <p>Join 500+ businesses already growing with Mutego Distribution across East Africa.</p>
+                                <div class="mh-cta-btns">
+                                    <a href="/contact" class="mh-btn-white">
+                                        <i class="fa fa-paper-plane"/> Get a Free Quote
+                                    </a>
+                                    <a href="/services" class="mh-btn-ghost">
+                                        <i class="fa fa-search"/> Explore Services
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+
+                    </t>
+                </t>
+            </field>
+        </record>
+    </data>
+</odoo>

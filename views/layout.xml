@@ -1,0 +1,523 @@
+<odoo>
+    <template id="mutego_layout" inherit_id="website.layout" name="Mutego Layout">
+
+        <!-- Inject CSS directly into the page head -->
+        <xpath expr="//head" position="inside">
+            <style>
+                @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap');
+
+                :root {
+                    --mutego-primary: #1B4F72;
+                    --mutego-accent:  #E67E22;
+                    --mutego-dark:    #0D2235;
+                    --mutego-light:   #F4F8FB;
+                    --mutego-text:    #2C3E50;
+                    --mutego-muted:   #7F8C9A;
+                    --mutego-white:   #FFFFFF;
+                    --mutego-radius:  6px;
+                    --mutego-shadow:  0 2px 16px rgba(27,79,114,0.10);
+                    --mutego-trans:   all 0.25s ease;
+                }
+
+                * { box-sizing: border-box; }
+
+                body {
+                    font-family: 'Outfit', sans-serif !important;
+                    color: var(--mutego-text);
+                }
+
+                /* ── TOP BAR ── */
+                .mutego-topbar {
+                    background: var(--mutego-dark);
+                    color: rgba(255,255,255,0.72);
+                    font-size: 13px;
+                    padding: 6px 0;
+                }
+                .mutego-topbar-inner {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 0 24px;
+                    display: flex;
+                    align-items: center;
+                    gap: 24px;
+                    flex-wrap: wrap;
+                }
+                .mutego-topbar-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                }
+                .mutego-topbar-item i { color: var(--mutego-accent); font-size: 12px; }
+                .mutego-topbar-right { margin-left: auto; }
+
+                /* ── MAIN NAV ── */
+                .mutego-nav {
+                    background: var(--mutego-white);
+                    box-shadow: var(--mutego-shadow);
+                    position: sticky;
+                    top: 0;
+                    z-index: 1000;
+                    border-bottom: 3px solid var(--mutego-accent);
+                }
+                .mutego-nav-inner {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 0 24px;
+                    display: flex;
+                    align-items: center;
+                    height: 68px;
+                    gap: 32px;
+                }
+
+                /* Logo */
+                .mutego-logo {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    text-decoration: none !important;
+                    flex-shrink: 0;
+                }
+                .mutego-logo-icon {
+                    width: 40px;
+                    height: 40px;
+                    background: var(--mutego-primary);
+                    color: var(--mutego-white);
+                    border-radius: var(--mutego-radius);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 20px;
+                    font-weight: 700;
+                    flex-shrink: 0;
+                }
+                .mutego-logo-text {
+                    font-size: 17px;
+                    color: var(--mutego-dark);
+                    font-weight: 500;
+                    line-height: 1.2;
+                }
+                .mutego-logo-text strong {
+                    color: var(--mutego-primary);
+                    font-weight: 700;
+                }
+
+                /* Nav links */
+                .mutego-nav-links {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    list-style: none;
+                    margin-left: auto;
+                    padding: 0;
+                    margin-bottom: 0;
+                }
+                .mutego-nav-links li a {
+                    display: block;
+                    padding: 8px 14px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: var(--mutego-text);
+                    text-decoration: none !important;
+                    border-radius: var(--mutego-radius);
+                    transition: var(--mutego-trans);
+                }
+                .mutego-nav-links li a:hover {
+                    color: var(--mutego-primary);
+                    background: var(--mutego-light);
+                }
+                .mutego-nav-cta {
+                    background: var(--mutego-accent) !important;
+                    color: var(--mutego-white) !important;
+                    padding: 8px 20px !important;
+                    border-radius: var(--mutego-radius) !important;
+                    font-weight: 600 !important;
+                }
+                .mutego-nav-cta:hover {
+                    background: #CF6D17 !important;
+                    color: var(--mutego-white) !important;
+                }
+
+                /* Hamburger */
+                .mutego-hamburger {
+                    display: none;
+                    flex-direction: column;
+                    gap: 5px;
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    padding: 4px;
+                    margin-left: auto;
+                }
+                .mutego-hamburger span {
+                    display: block;
+                    width: 24px;
+                    height: 2px;
+                    background: var(--mutego-dark);
+                    border-radius: 2px;
+                    transition: var(--mutego-trans);
+                }
+
+                /* ── FOOTER ── */
+                .mutego-footer {
+                    background: var(--mutego-dark);
+                    color: rgba(255,255,255,0.80);
+                    font-size: 14px;
+                    margin-top: 60px;
+                }
+                .mutego-footer-inner {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 0 24px;
+                }
+                .mutego-footer-main { padding: 60px 0 40px; }
+                .mutego-footer-main .mutego-footer-inner {
+                    display: grid;
+                    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+                    gap: 48px;
+                }
+
+                /* Brand */
+                .mutego-logo-light .mutego-logo-icon { background: var(--mutego-accent); }
+                .mutego-logo-light .mutego-logo-text { color: var(--mutego-white); }
+                .mutego-logo-light .mutego-logo-text strong { color: rgba(255,255,255,0.60); }
+
+                .mutego-footer-tagline {
+                    margin-top: 16px;
+                    color: rgba(255,255,255,0.50);
+                    line-height: 1.7;
+                    font-size: 13.5px;
+                }
+
+                /* Social */
+                .mutego-social-links {
+                    display: flex;
+                    gap: 10px;
+                    margin-top: 20px;
+                }
+                .mutego-social-btn {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    border: 1px solid rgba(255,255,255,0.20);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: rgba(255,255,255,0.70);
+                    text-decoration: none !important;
+                    transition: var(--mutego-trans);
+                    font-size: 14px;
+                }
+                .mutego-social-btn:hover {
+                    background: var(--mutego-accent);
+                    border-color: var(--mutego-accent);
+                    color: white !important;
+                }
+
+                /* Footer columns */
+                .mutego-footer-heading {
+                    font-size: 12px;
+                    font-weight: 700;
+                    letter-spacing: 1.2px;
+                    text-transform: uppercase;
+                    color: var(--mutego-white);
+                    margin-bottom: 20px;
+                    padding-bottom: 10px;
+                    border-bottom: 2px solid var(--mutego-accent);
+                    display: inline-block;
+                }
+                .mutego-footer-links {
+                    list-style: none;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    margin: 0;
+                }
+                .mutego-footer-links li a {
+                    color: rgba(255,255,255,0.58);
+                    text-decoration: none !important;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: var(--mutego-trans);
+                    font-size: 13.5px;
+                }
+                .mutego-footer-links li a i {
+                    font-size: 10px;
+                    color: var(--mutego-accent);
+                }
+                .mutego-footer-links li a:hover {
+                    color: var(--mutego-white);
+                    padding-left: 4px;
+                }
+
+                /* Footer contact */
+                .mutego-footer-contact {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px;
+                }
+                .mutego-footer-contact li {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 12px;
+                    color: rgba(255,255,255,0.58);
+                    font-size: 13.5px;
+                    line-height: 1.6;
+                }
+                .mutego-footer-contact li i {
+                    color: var(--mutego-accent);
+                    margin-top: 3px;
+                    width: 14px;
+                    flex-shrink: 0;
+                }
+
+                /* Newsletter */
+                .mutego-footer-newsletter {
+                    background: rgba(255,255,255,0.05);
+                    border-top: 1px solid rgba(255,255,255,0.08);
+                    border-bottom: 1px solid rgba(255,255,255,0.08);
+                    padding: 24px 0;
+                }
+                .mutego-footer-newsletter .mutego-footer-inner {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 24px;
+                    flex-wrap: wrap;
+                }
+                .mutego-footer-newsletter p {
+                    color: rgba(255,255,255,0.75);
+                    font-size: 14px;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin: 0;
+                }
+                .mutego-footer-newsletter p i { color: var(--mutego-accent); }
+                .mutego-newsletter-form {
+                    display: flex;
+                    flex: 1;
+                    max-width: 420px;
+                }
+                .mutego-newsletter-form input {
+                    flex: 1;
+                    padding: 10px 16px;
+                    border: 1px solid rgba(255,255,255,0.15);
+                    background: rgba(255,255,255,0.08);
+                    color: white;
+                    font-size: 13px;
+                    font-family: 'Outfit', sans-serif;
+                    border-radius: var(--mutego-radius) 0 0 var(--mutego-radius);
+                    outline: none;
+                }
+                .mutego-newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+                .mutego-newsletter-form input:focus { border-color: var(--mutego-accent); }
+                .mutego-newsletter-form button {
+                    padding: 10px 20px;
+                    background: var(--mutego-accent);
+                    color: white;
+                    border: none;
+                    font-family: 'Outfit', sans-serif;
+                    font-size: 13px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    border-radius: 0 var(--mutego-radius) var(--mutego-radius) 0;
+                    transition: var(--mutego-trans);
+                }
+                .mutego-newsletter-form button:hover { background: #CF6D17; }
+
+                /* Footer bottom */
+                .mutego-footer-bottom { padding: 20px 0; }
+                .mutego-footer-bottom .mutego-footer-inner {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
+                    flex-wrap: wrap;
+                }
+                .mutego-footer-bottom p {
+                    color: rgba(255,255,255,0.40);
+                    font-size: 13px;
+                    margin: 0;
+                }
+                .mutego-footer-legal { display: flex; gap: 20px; }
+                .mutego-footer-legal a {
+                    color: rgba(255,255,255,0.40);
+                    font-size: 13px;
+                    text-decoration: none !important;
+                    transition: var(--mutego-trans);
+                }
+                .mutego-footer-legal a:hover { color: var(--mutego-accent); }
+
+                /* ── RESPONSIVE ── */
+                @media (max-width: 768px) {
+                    .mutego-hamburger { display: flex; }
+                    .mutego-topbar-right { display: none; }
+                    .mutego-nav-links {
+                        display: none;
+                        position: absolute;
+                        top: 100%;
+                        left: 0; right: 0;
+                        background: var(--mutego-white);
+                        flex-direction: column;
+                        align-items: stretch;
+                        padding: 12px 24px 20px;
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+                        gap: 4px;
+                    }
+                    .mutego-nav-links.open { display: flex; }
+                    .mutego-nav { position: relative; }
+                }
+                @media (max-width: 900px) {
+                    .mutego-footer-main .mutego-footer-inner {
+                        grid-template-columns: 1fr 1fr;
+                    }
+                }
+                @media (max-width: 560px) {
+                    .mutego-footer-main .mutego-footer-inner {
+                        grid-template-columns: 1fr;
+                    }
+                    .mutego-footer-newsletter .mutego-footer-inner {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    .mutego-newsletter-form { max-width: 100%; width: 100%; }
+                }
+            </style>
+        </xpath>
+
+        <!-- Add class to header -->
+        <xpath expr="//header" position="attributes">
+            <attribute name="class" add="mutego-header" separator=" "/>
+        </xpath>
+
+        <!-- Inject top bar + nav inside header -->
+        <xpath expr="//header" position="replace">
+            <div class="mutego-topbar">
+                <div class="mutego-topbar-inner">
+                    <span class="mutego-topbar-item">
+                        <i class="fa fa-phone"/> +256 700 000 000
+                    </span>
+                    <span class="mutego-topbar-item">
+                        <i class="fa fa-envelope"/> info@mutego.co.ug
+                    </span>
+                    <span class="mutego-topbar-item mutego-topbar-right">
+                        <i class="fa fa-clock-o"/> Mon – Fri: 8:00 AM – 6:00 PM
+                    </span>
+                </div>
+            </div>
+
+            <nav class="mutego-nav">
+                <div class="mutego-nav-inner">
+                    <a href="/" class="mutego-logo">
+                        <span class="mutego-logo-icon">M</span>
+                        <span class="mutego-logo-text">
+                            Mutego <strong>Distribution</strong>
+                        </span>
+                    </a>
+                    <ul class="mutego-nav-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/products">Products</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/contact" class="mutego-nav-cta">Contact Us</a></li>
+                    </ul>
+                    <button class="mutego-hamburger" onclick="
+                        document.querySelector('.mutego-nav-links').classList.toggle('open')
+                    ">
+                        <span/><span/><span/>
+                    </button>
+                </div>
+            </nav>
+        </xpath>
+
+        <!-- Replace footer -->
+        <xpath expr="//footer" position="replace">
+            <footer class="mutego-footer">
+                <div class="mutego-footer-main">
+                    <div class="mutego-footer-inner">
+
+                        <div class="mutego-footer-col mutego-footer-brand">
+                            <a href="/" class="mutego-logo mutego-logo-light">
+                                <span class="mutego-logo-icon">M</span>
+                                <span class="mutego-logo-text">
+                                    Mutego <strong>Distribution</strong>
+                                </span>
+                            </a>
+                            <p class="mutego-footer-tagline">
+                                Your trusted partner in supply, logistics, and distribution across Uganda and East Africa.
+                            </p>
+                            <div class="mutego-social-links">
+                                <a href="#" class="mutego-social-btn" title="Facebook"><i class="fa fa-facebook"/></a>
+                                <a href="#" class="mutego-social-btn" title="Twitter"><i class="fa fa-twitter"/></a>
+                                <a href="#" class="mutego-social-btn" title="LinkedIn"><i class="fa fa-linkedin"/></a>
+                                <a href="#" class="mutego-social-btn" title="WhatsApp"><i class="fa fa-whatsapp"/></a>
+                            </div>
+                        </div>
+
+                        <div class="mutego-footer-col">
+                            <h4 class="mutego-footer-heading">Quick Links</h4>
+                            <ul class="mutego-footer-links">
+                                <li><a href="/"><i class="fa fa-chevron-right"/> Home</a></li>
+                                <li><a href="/services"><i class="fa fa-chevron-right"/> Services</a></li>
+                                <li><a href="/products"><i class="fa fa-chevron-right"/> Products</a></li>
+                                <li><a href="/about"><i class="fa fa-chevron-right"/> About Us</a></li>
+                                <li><a href="/contact"><i class="fa fa-chevron-right"/> Contact</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="mutego-footer-col">
+                            <h4 class="mutego-footer-heading">Our Services</h4>
+                            <ul class="mutego-footer-links">
+                                <li><a href="/services"><i class="fa fa-chevron-right"/> Supply Chain</a></li>
+                                <li><a href="/services"><i class="fa fa-chevron-right"/> Logistics</a></li>
+                                <li><a href="/services"><i class="fa fa-chevron-right"/> Warehousing</a></li>
+                                <li><a href="/services"><i class="fa fa-chevron-right"/> Bulk Distribution</a></li>
+                                <li><a href="/services"><i class="fa fa-chevron-right"/> Last-Mile Delivery</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="mutego-footer-col">
+                            <h4 class="mutego-footer-heading">Contact Us</h4>
+                            <ul class="mutego-footer-contact">
+                                <li>
+                                    <i class="fa fa-map-marker"/>
+                                    <span>Plot 12, Industrial Area,<br/>Kampala, Uganda</span>
+                                </li>
+                                <li><i class="fa fa-phone"/><span>+256 700 000 000</span></li>
+                                <li><i class="fa fa-envelope"/><span>info@mutego.co.ug</span></li>
+                                <li><i class="fa fa-clock-o"/><span>Mon – Fri: 8:00 AM – 6:00 PM</span></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mutego-footer-newsletter">
+                    <div class="mutego-footer-inner">
+                        <p><i class="fa fa-paper-plane"/> Stay updated with our latest offers and news</p>
+                        <div class="mutego-newsletter-form">
+                            <input type="email" placeholder="Enter your email address"/>
+                            <button type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mutego-footer-bottom">
+                    <div class="mutego-footer-inner">
+                        <p>© 2026 Mutego Distribution Company. All Rights Reserved.</p>
+                        <div class="mutego-footer-legal">
+                            <a href="/privacy">Privacy Policy</a>
+                            <a href="/terms">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </xpath>
+
+    </template>
+</odoo>
